@@ -41,39 +41,7 @@ int getParts(const char userIn[]) { // Receives the input string; does not modif
         start = i + 1; // The next number starts after this operator
     }
 
-    // // Print the saved numbers
-    // for (size_t i = 0; i < partCount; i++)
-    //     printf("part: %s\n", parts[i]);
-
-    // // Print the saved operators
-    // for (size_t i = 0; i < opCount; i++)
-    //     printf("operator: %c\n", operators[i]);
-
-    // Print result->
-
-    // Input an expression:
-    // 3+4-5
-    // part: 3
-    // part: 4
-    // part: 5
-    // operator: +
-    // operator: -
-
     return 0; // Report success
-}
-
-int main(void) {
-    printf("Input an expression:\n");
-
-    char userIn[100]; // Buffer to hold the input
-
-    // Read one word, allowing up to 99 characters plus '\0'
-    if (scanf("%99s", userIn) != 1) {
-        puts("Could not read input.");
-        return 1; // Stop if input could not be read
-    }
-
-    return getParts(userIn); // Split the input and return its success/error status
 }
 
 int add(int numA, int numB) {
@@ -92,3 +60,16 @@ int div(int numA, int numB) {
     return numA / numB;
 }
 
+int main(void) {
+    printf("Input an expression:\n");
+
+    char userIn[100]; // Buffer to hold the input
+
+    // Read one word, allowing up to 99 characters plus '\0'
+    if (scanf("%99s", userIn) != 1) {
+        puts("Could not read input.");
+        return 1; // Stop if input could not be read
+    }
+
+    return getParts(userIn); // Split the input and return its success/error status
+}
