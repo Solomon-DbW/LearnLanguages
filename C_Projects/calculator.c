@@ -24,7 +24,7 @@ int getParts(const char userIn[]) { // Receives the input string; does not modif
         }
 
         // Copy the current number from userIn into the next parts slot
-        memcpy(parts[partCount], userIn + start, length);
+        memcpy(parts[partCount], userIn + start, length); // 'parts[partsCount]' is the copy destionation, 'userIn' points to the first char of the input array, 'userIn + start' points to the character at index 'start', 'length' is the number of chars/bytes to copy
         parts[partCount][length] = '\0'; // End it so it's a valid C string
         partCount++; // One more number has been saved
 
