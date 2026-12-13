@@ -41,7 +41,7 @@ int getParts(const char userIn[]) { // Receives the input string; does not modif
         start = i + 1; // The next number starts after this operator
     }
 
-    return 0; // Report success
+    return parts, operators; // Report success
 }
 
 int add(int numA, int numB) {
