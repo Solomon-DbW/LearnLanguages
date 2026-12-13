@@ -1,64 +1,79 @@
-#include <stdio.h>
-#include <math.h>
-#include <string.h>
+#include <stdio.h>   // Provides printf, puts, and scanf
+#include <string.h>  // Provides memcpy
 
-int getParts(const char userIn[]) {
-    char parts[5][100];
-    char operators[4];
-    size_t partCount = 0, opCount = 0, start = 0; // size_t is an unsigned integer type used for sizes and counts
+int getParts(const char userIn[]) { // Receives the input string; does not modify it
+    char parts[5][100];  // Holds up to 5 number strings, each up to 99 characters
+    char operators[4];   // Holds up to 4 operators
+    size_t partCount = 0; // Number of parts saved so far
+    size_t opCount = 0;   // Number of operators saved so far
+    size_t start = 0;     // Index where the current number starts
 
-    for (size_t i = 0; ; i++) {
-        char c = userIn[i];
-        int isOperator = c == '+' || c == '-' || c == '*' || c == '/'; // Checks if the current character is an operator
+    for (size_t i = 0; ; i++) { // Scan the input one character at a time
+        char c = userIn[i]; // Current character
+        int isOperator = c == '+' || c == '-' || c == '*' || c == '/';
 
-        if (!isOperator && c != '\0') // Skips characters that aren't operators or the end of the string
-            continue;
+        if (!isOperator && c != '\0') // If this isn't an operator or end of string,
+            continue;                 // keep scanning
 
-        size_t length = i - start;
+        size_t length = i - start; // Number of characters in the current number
 
+        // Reject an empty number, a number too long for a slot, or too many parts
         if (length == 0 || length >= sizeof parts[0] || partCount >= 5) {
             puts("Invalid expression or too many parts.");
-            return 1;
+            return 1; // Report an error
         }
 
-        memcpy(parts[partCount], userIn + start, length); // Copies the specified number of bytes into the current part
-        parts[partCount][length] = '\0'; // Adds the string terminator
-        partCount++;
+        // Copy the current number from userIn into the next parts slot
+        memcpy(parts[partCount], userIn + start, length);
+        parts[partCount][length] = '\0'; // End it so it's a valid C string
+        partCount++; // One more number has been saved
 
-        if (c == '\0')
-            break;
+        if (c == '\0') // If we've reached the end of the input,
+            break;     // stop scanning
 
+        // Make sure there is room to save this operator
         if (opCount >= sizeof operators) {
             puts("Too many operators.");
-            return 1;
+            return 1; // Report an error
         }
 
-        operators[opCount++] = c;
-        start = i + 1; // Marks where the next number starts
+        operators[opCount++] = c; // Save the operator, then increase opCount
+        start = i + 1; // The next number starts after this operator
     }
 
-    // For input "12+34*5", parts are "12", "34", "5"
-    // The operators are '+', '*'
-    for (size_t i = 0; i < partCount; i++)
-        printf("part: %s\n", parts[i]);
+    // // Print the saved numbers
+    // for (size_t i = 0; i < partCount; i++)
+    //     printf("part: %s\n", parts[i]);
 
-    for (size_t i = 0; i < opCount; i++)
-        printf("operator: %c\n", operators[i]);
+    // // Print the saved operators
+    // for (size_t i = 0; i < opCount; i++)
+    //     printf("operator: %c\n", operators[i]);
 
-    return 0; // Indicates success
+    // Print result->
+
+    // Input an expression:
+    // 3+4-5
+    // part: 3
+    // part: 4
+    // part: 5
+    // operator: +
+    // operator: -
+
+    return 0; // Report success
 }
 
 int main(void) {
     printf("Input an expression:\n");
 
-    char userIn[100];
+    char userIn[100]; // Buffer to hold the input
 
+    // Read one word, allowing up to 99 characters plus '\0'
     if (scanf("%99s", userIn) != 1) {
         puts("Could not read input.");
-        return 1;
+        return 1; // Stop if input could not be read
     }
 
-    return getParts(userIn);
+    return getParts(userIn); // Split the input and return its success/error status
 }
 
 int add(int numA, int numB) {
